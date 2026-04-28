@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Giancarlo Medina — Sales Director</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ── Page-specific styles for index.html ── */
+
+  /* About — paragraph stack */
+  .about-text p {
+    font-size: .95rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  /* Stats row from electronicpayments.com */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .stat {
+    text-align: center;
+    padding: 16px 10px;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 14px;
+  }
+  .stat-num {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    background: linear-gradient(135deg, var(--bronze-glow) 0%, var(--bronze) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .stat-label {
+    font-size: .62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* Why-us card grid */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .why-card {
+    padding: 20px 18px;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 14px;
+    transition: all .3s cubic-bezier(.2,.8,.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card:hover {
+    border-color: rgba(200,145,90,.35);
+    transform: translateY(-3px);
+    background: rgba(200,145,90,.04);
+    box-shadow: 0 10px 28px rgba(0,0,0,.4), 0 0 20px rgba(138,90,43,.15);
+  }
+  .why-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #1a2029 0%, #0d1117 100%);
+    border: 1px solid rgba(200,145,90,.25);
+    color: var(--bronze-glow);
+    margin-bottom: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .why-icon svg { width: 20px; height: 20px; }
+  .why-title {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -.2px;
+  }
+  .why-desc {
+    font-size: .82rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Equipment gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .gallery-item {
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .gallery-item:hover {
+    border-color: rgba(200,145,90,.35);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0,0,0,.4), 0 0 20px rgba(138,90,43,.15);
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background: #0d1117;
+  }
+  .gallery-caption {
+    padding: 12px 14px 14px;
+  }
+  .gallery-title {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: -.2px;
+  }
+  .gallery-desc {
+    font-size: .75rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Final CTA section */
+  .final-cta {
+    text-align: center;
+    padding: 44px 36px 40px;
+  }
+  .final-cta .section-title { margin-bottom: 8px; }
+  .final-cta .section-sub {
+    max-width: 480px;
+    margin: 6px auto 26px;
+  }
+  .cta-lg {
+    padding: 16px 38px;
+    font-size: .82rem;
+  }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery-item img { height: 200px; }
+    .final-cta { padding: 32px 22px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="orb"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<nav class="nav reveal d1">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-dot"></span>
+    Medenezer
+  </a>
+  <ul class="nav-links">
+    <li><a class="nav-link active" href="index.html">Inicio</a></li>
+    <li><a class="nav-link" href="servicios.html">Servicios</a></li>
+    <li><a class="nav-link" href="contacto.html">Contacto</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- ── HERO ── -->
+  <div class="hero-wrap reveal d2" id="tilt">
+    <div class="hero">
+      <span class="dot dot-1"></span>
+      <span class="dot dot-2"></span>
+      <span class="dot dot-3"></span>
+
+      <div class="hero-top">
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <div class="avatar">GM</div>
+        </div>
+        <div class="hero-info">
+          <div class="hero-title">Sales Director</div>
+          <h1 class="hero-name">Giancarlo<br/>Medina</h1>
+        </div>
+      </div>
+
+      <p class="hero-tagline">
+        Soluciones de pagos electrónicos para comerciantes que buscan más que solo procesar tarjetas. Tecnología, soporte local y un equipo dedicado a hacer crecer tu negocio.
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="cta-row">
+        <a class="cta" href="contacto.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+          Contáctanos
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SOBRE GIANCARLO ── -->
+  <section class="section reveal d2">
+    <div class="section-header">
+      <span class="section-eyebrow">Sobre nosotros</span>
+      <h2 class="section-title">Pagos confiables, atención cercana</h2>
+      <p class="section-sub">Tu socio comercial a nivel nacional</p>
+    </div>
+
+    <div class="about-text">
+      <p>
+        Soy <strong>Giancarlo Medina</strong>, Sales Director en <strong>Medenezer</strong>, socio comercial de <strong>Electronic Payments</strong>. Trabajo directamente con comerciantes a nivel nacional para implementar soluciones de pago que realmente impulsan el negocio: terminales POS modernos, procesamiento de tarjetas, gift cards, financiamiento y soporte que responde cuando lo necesitas.
+      </p>
+      <p>
+        Atiendo personalmente al mercado <strong>hispano y bilingüe</strong>, en español o en inglés, con la confianza de respaldarte con la tecnología y la infraestructura de Electronic Payments — una compañía fundada en el año 2000, con desarrollo y soporte técnico propios disponibles 24/7.
+      </p>
+      <p>
+        Mi compromiso es simple: tarifas claras, equipos que funcionan y una persona real al teléfono cuando algo necesita resolverse hoy mismo.
+      </p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">26+</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60,000+</div>
+        <div class="stat-label">Comerciantes activos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Soporte técnico</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── POR QUÉ ELEGIRNOS ── -->
+  <section class="section reveal d3">
+    <div class="section-header">
+      <span class="section-eyebrow">Por qué elegirnos</span>
+      <h2 class="section-title">Más que un procesador</h2>
+      <p class="section-sub">Lo que recibes al trabajar con nosotros</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="why-title">Tarifas competitivas</div>
+        <div class="why-desc">Procesamiento de bajo costo y depósitos el mismo día para mejorar tu flujo de caja.</div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div class="why-title">Soporte local 24/7</div>
+        <div class="why-desc">Soporte técnico en casa, sin call centers tercerizados. Te atendemos en español o en inglés.</div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="14" rx="2"/>
+            <path d="M2 10h20M6 15h2M11 15h2"/>
+          </svg>
+        </div>
+        <div class="why-title">Tecnología de punta</div>
+        <div class="why-desc">Plataformas propias (Exatouch, ProCharge, eGiftSolutions) e integraciones líderes como Clover, Quantic y Valor.</div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="M7 14l4-4 4 4 5-5"/>
+          </svg>
+        </div>
+        <div class="why-title">Crece con financiamiento</div>
+        <div class="why-desc">Opciones de financiamiento para que adquieras equipos e inviertas en tu negocio sin frenarte.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EQUIPOS QUE OFRECEMOS ── -->
+  <section class="section reveal d3">
+    <div class="section-header">
+      <span class="section-eyebrow">Equipos</span>
+      <h2 class="section-title">Tecnología lista para tu negocio</h2>
+      <p class="section-sub">Hardware y plataformas que usan miles de comerciantes</p>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="images/exatouch-retail.png" loading="lazy" alt="Terminal POS Exatouch para restaurantes y retail" />
+        <div class="gallery-caption">
+          <div class="gallery-title">Terminal POS Exatouch</div>
+          <div class="gallery-desc">Punto de venta completo para restaurantes y comercios al detalle.</div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/smart-terminal.jpg" loading="lazy" alt="Pin pad para procesamiento seguro de tarjetas" />
+        <div class="gallery-caption">
+          <div class="gallery-title">PIN Pad seguro</div>
+          <div class="gallery-desc">Cobra con chip, banda y pagos sin contacto desde un solo dispositivo.</div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/merchant-dashboard.png" loading="lazy" alt="Panel de administración en la nube para comerciantes" />
+        <div class="gallery-caption">
+          <div class="gallery-title">Panel en la nube</div>
+          <div class="gallery-desc">Consulta ventas, reportes e inventario desde cualquier dispositivo.</div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/receipt-printer.jpg" loading="lazy" alt="Impresora térmica de recibos para punto de venta" />
+        <div class="gallery-caption">
+          <div class="gallery-title">Impresora térmica</div>
+          <div class="gallery-desc">Recibos rápidos y silenciosos, integrados directamente al POS.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ── -->
+  <section class="section final-cta reveal d4">
+    <div class="section-header">
+      <span class="section-eyebrow">Hablemos</span>
+      <h2 class="section-title">Listo para mejorar tus pagos</h2>
+      <p class="section-sub">Cuéntame sobre tu negocio y armamos juntos la solución que más te conviene. Sin compromiso.</p>
+    </div>
+
+    <a class="cta cta-lg" href="contacto.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 5l7 7-7 7"/>
+      </svg>
+      Contáctame hoy
+    </a>
+  </section>
+
+  <footer class="footer reveal d3">
+    <div><span class="pulse"></span>Nueva York, NY &nbsp;·&nbsp; Available for new partnerships</div>
+    <div class="footer-copy">© 2026 Electronic Payments. Todos los derechos reservados.</div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

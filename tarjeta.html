@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Giancarlo Medina — Sales Director</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-0:    #07090d;
+  --bg-1:    #0e131a;
+  --bronze:  #c8915a;
+  --bronze-deep: #8a5a2b;
+  --bronze-glow: #e0b078;
+  --copper:  #b87333;
+  --steel:   #64748b;
+  --steel-light: #94a3b8;
+  --gold:    #d4af37;
+  --text:    #e7ecf3;
+  --muted:   #8a96a8;
+  --glass:   rgba(255,255,255,.03);
+  --border:  rgba(200,145,90,.18);
+}
+
+html, body { font-family: 'Montserrat', system-ui, sans-serif; }
+
+body {
+  background: var(--bg-0);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  padding: 60px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Animated aurora background ── */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before, .aurora::after {
+  content: '';
+  position: absolute;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .55;
+  animation: float 18s ease-in-out infinite;
+}
+.aurora::before {
+  background: radial-gradient(circle, var(--bronze-deep) 0%, transparent 70%);
+  top: -200px; left: -200px;
+  opacity: .35;
+}
+.aurora::after {
+  background: radial-gradient(circle, #1e293b 0%, transparent 70%);
+  bottom: -300px; right: -200px;
+  animation-delay: -9s;
+  opacity: .55;
+}
+.orb {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .25;
+  background: radial-gradient(circle, #3a2412 0%, transparent 70%);
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: float 14s ease-in-out infinite reverse;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(80px, -60px) scale(1.1); }
+  66%      { transform: translate(-60px, 80px) scale(.95); }
+}
+
+/* ── Subtle grid overlay ── */
+.grid-overlay {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(200,145,90,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,145,90,.035) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* ── Page wrapper ── */
+.page { position: relative; z-index: 2; width: 100%; max-width: 720px; perspective: 1500px; }
+
+/* ── Reveal animation ── */
+.reveal { opacity: 0; transform: translateY(30px); animation: reveal .9s cubic-bezier(.2,.8,.2,1) forwards; }
+.reveal.d1 { animation-delay: .1s; }
+.reveal.d2 { animation-delay: .25s; }
+.reveal.d3 { animation-delay: .4s; }
+.reveal.d4 { animation-delay: .55s; }
+@keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+
+/* ── Hero card with 3D tilt ── */
+.hero-wrap {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .15s ease-out;
+}
+
+.hero {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(200,145,90,.06) 0%, rgba(14,19,26,.92) 50%, rgba(100,116,139,.06) 100%),
+    radial-gradient(at top right, rgba(200,145,90,.08), transparent 50%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 56px 48px 44px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.02),
+    0 30px 80px rgba(0,0,0,.6),
+    0 10px 30px rgba(138,90,43,.08),
+    inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* Subtle shimmer overlay */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.025), transparent);
+  animation: shimmer 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shimmer {
+  0%, 100% { left: -100%; }
+  50%      { left: 200%; }
+}
+
+/* Floating decorative dots */
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--bronze-glow);
+  box-shadow: 0 0 16px rgba(224,176,120,.6);
+  pointer-events: none;
+}
+.dot-1 { top: 20%;  right: 8%;  width: 6px;  height: 6px; opacity: .7; animation: floatY 4s ease-in-out infinite; }
+.dot-2 { top: 70%;  right: 15%; width: 4px;  height: 4px; opacity: .5; animation: floatY 5s ease-in-out infinite -1s; }
+.dot-3 { top: 40%;  right: 4%;  width: 3px;  height: 3px; opacity: .9; animation: floatY 3.5s ease-in-out infinite -2s; }
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+/* ── Avatar with rotating ring ── */
+.avatar-wrap {
+  position: relative;
+  width: 96px; height: 96px;
+  flex-shrink: 0;
+}
+.avatar-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--bronze), var(--bronze-deep), var(--gold), var(--bronze));
+  animation: rotate 10s linear infinite;
+  filter: blur(1.5px);
+  opacity: .55;
+}
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+.avatar {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, #1a1f28 0%, #0d1117 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--bronze-glow);
+  letter-spacing: -.5px;
+  box-shadow:
+    0 0 24px rgba(138,90,43,.35),
+    inset 0 1px 0 rgba(255,255,255,.06),
+    inset 0 0 30px rgba(0,0,0,.4);
+  border: 2px solid #1f242c;
+}
+
+.hero-info { flex: 1; min-width: 0; }
+
+.hero-name {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #fff 0%, #cbd5e1 50%, var(--bronze-glow) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: 6px;
+}
+.hero-title::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--bronze);
+}
+
+.hero-company {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: .3px;
+}
+.hero-company strong { color: var(--text); font-weight: 600; }
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,145,90,.35), transparent);
+  margin: 32px 0 28px;
+  position: relative;
+}
+.divider::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 6px; height: 6px;
+  background: var(--bronze);
+  box-shadow: 0 0 10px rgba(200,145,90,.6);
+}
+
+/* ── Contact grid ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .3s cubic-bezier(.2,.8,.2,1);
+  position: relative;
+  overflow: hidden;
+}
+.contact-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200,145,90,.1), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.contact-item:hover {
+  border-color: rgba(200,145,90,.5);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.4), 0 0 20px rgba(138,90,43,.15);
+}
+.contact-item:hover::before { opacity: 1; }
+
+.icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #1a2029 0%, #0f141b 100%);
+  border: 1px solid rgba(200,145,90,.2);
+  color: var(--bronze-glow);
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.icon svg { width: 18px; height: 18px; }
+
+.contact-text { position: relative; z-index: 1; min-width: 0; flex: 1; }
+.contact-label {
+  font-size: .62rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.contact-value {
+  font-size: .85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── CTA save contact ── */
+.cta-row { margin-top: 28px; display: flex; justify-content: center; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--bronze) 0%, var(--bronze-deep) 100%);
+  color: #0a0d12;
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(224,176,120,.4);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow:
+    0 8px 24px rgba(138,90,43,.35),
+    inset 0 1px 0 rgba(255,255,255,.2);
+  transition: transform .25s, box-shadow .25s;
+  position: relative;
+  overflow: hidden;
+}
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(138,90,43,.5),
+    inset 0 1px 0 rgba(255,255,255,.25);
+}
+.cta:active { transform: translateY(0); }
+.cta svg { width: 16px; height: 16px; }
+
+/* ── Section ── */
+.section {
+  margin-top: 28px;
+  background: linear-gradient(180deg, rgba(13,6,32,.7) 0%, rgba(6,3,13,.9) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 44px 36px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  position: relative;
+  overflow: hidden;
+}
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+  opacity: .6;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.section-eyebrow {
+  display: inline-block;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bronze-glow);
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(200,145,90,.06);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-sub {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* ── Services ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 18px;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 14px;
+  transition: all .3s cubic-bezier(.2,.8,.2,1);
+  position: relative;
+  overflow: hidden;
+}
+.service-item::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px; height: 100%;
+  background: linear-gradient(180deg, var(--bronze), var(--bronze-deep));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .3s;
+}
+.service-item:hover {
+  border-color: rgba(200,145,90,.35);
+  transform: translateX(4px);
+  background: rgba(200,145,90,.04);
+}
+.service-item:hover::after { transform: scaleY(1); }
+
+.service-num {
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #1a2029 0%, #0d1117 100%);
+  color: var(--bronze-glow);
+  font-size: .7rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(200,145,90,.25);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  letter-spacing: .5px;
+}
+.service-text {
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--text);
+  font-weight: 500;
+  padding-top: 4px;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  margin-top: 32px;
+  padding: 0 20px;
+  font-size: .72rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+.footer .pulse {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--bronze-glow);
+  margin-right: 8px;
+  vertical-align: middle;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--bronze);
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .5; transform: scale(1.3); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  body { padding: 30px 16px 60px; }
+  .hero { padding: 40px 24px 32px; }
+  .hero-top { flex-direction: column; text-align: center; gap: 20px; }
+  .hero-name { font-size: 1.9rem; }
+  .hero-title::before { display: none; }
+  .contact-grid, .services-grid { grid-template-columns: 1fr; }
+  .section { padding: 32px 22px 28px; }
+  .section-title { font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="orb"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<div class="page">
+
+  <!-- ── HERO ── -->
+  <div class="hero-wrap reveal d1" id="tilt">
+    <div class="hero">
+      <span class="dot dot-1"></span>
+      <span class="dot dot-2"></span>
+      <span class="dot dot-3"></span>
+
+      <div class="hero-top">
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <div class="avatar">GM</div>
+        </div>
+        <div class="hero-info">
+          <div class="hero-title">Sales Director</div>
+          <h1 class="hero-name">Giancarlo<br/>Medina</h1>
+          <div class="hero-company"><strong>Medenezer</strong> &nbsp;·&nbsp; Electronic Payments</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="contact-grid">
+
+        <a class="contact-item" href="tel:9083460883">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div class="contact-text">
+            <div class="contact-label">Mobile</div>
+            <div class="contact-value">(908) 346-0883</div>
+          </div>
+        </a>
+
+        <a class="contact-item" href="https://electronicpayments.com" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="contact-text">
+            <div class="contact-label">Website</div>
+            <div class="contact-value">electronicpayments.com</div>
+          </div>
+        </a>
+
+        <a class="contact-item" href="mailto:giancarlo.medina@elecpayments.com">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div class="contact-text">
+            <div class="contact-label">Work Email</div>
+            <div class="contact-value">giancarlo.medina@elecpayments.com</div>
+          </div>
+        </a>
+
+        <a class="contact-item" href="mailto:medenezerllc@gmail.com">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/>
+            </svg>
+          </div>
+          <div class="contact-text">
+            <div class="contact-label">Business Email</div>
+            <div class="contact-value">medenezerllc@gmail.com</div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="cta-row">
+        <a class="cta" href="#" id="saveBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Save Contact
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SERVICES ── -->
+  <div class="section reveal d2">
+    <div class="section-header">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2 class="section-title">Solutions, end&#8209;to&#8209;end</h2>
+      <div class="section-sub">Built for merchants who want more than processing</div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-item"><div class="service-num">01</div><div class="service-text">Low-cost payment processing</div></div>
+      <div class="service-item"><div class="service-num">02</div><div class="service-text">A variety of payment technologies</div></div>
+      <div class="service-item"><div class="service-num">03</div><div class="service-text">Cutting-edge point of sale solutions</div></div>
+      <div class="service-item"><div class="service-num">04</div><div class="service-text">A full-service gift card program</div></div>
+      <div class="service-item"><div class="service-num">05</div><div class="service-text">Merchant funding &amp; cash advances</div></div>
+      <div class="service-item"><div class="service-num">06</div><div class="service-text">Local service · 24/7 in-house technical support</div></div>
+      <div class="service-item" style="grid-column: 1 / -1;"><div class="service-num">07</div><div class="service-text">Reporting, sales analytics, and more</div></div>
+    </div>
+  </div>
+
+  <div class="footer reveal d3">
+    <span class="pulse"></span>Nueva York, NY &nbsp;·&nbsp; Available for new partnerships
+  </div>
+
+</div>
+
+<script>
+// ── 3D tilt on hero card ──
+(() => {
+  const card = document.getElementById('tilt');
+  if (!card || window.matchMedia('(hover: none)').matches) return;
+
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - .5;
+    const y = (e.clientY - r.top)  / r.height - .5;
+    card.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateZ(0)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'rotateY(0) rotateX(0)';
+  });
+})();
+
+// ── Save vCard ──
+document.getElementById('saveBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  const vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Medina;Giancarlo;;;',
+    'FN:Giancarlo Medina',
+    'ORG:Medenezer Electronic Payments',
+    'TITLE:Sales Director',
+    'TEL;TYPE=CELL:+19083460883',
+    'EMAIL;TYPE=WORK:giancarlo.medina@elecpayments.com',
+    'EMAIL;TYPE=HOME:medenezerllc@gmail.com',
+    'URL:https://electronicpayments.com',
+    'ADR;TYPE=WORK:;;;New York;NY;;USA',
+    'END:VCARD'
+  ].join('\n');
+  const blob = new Blob([vcard], { type: 'text/vcard' });
+  const url  = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Giancarlo-Medina.vcf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>

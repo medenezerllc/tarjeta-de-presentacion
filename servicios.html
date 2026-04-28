@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Servicios — Medenezer Electronic Payments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ── Page-specific: rich service cards ── */
+  .page--wide { max-width: 1080px; }
+
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .svc-grid .svc-card.svc-wide {
+    grid-column: 1 / -1;
+  }
+
+  .svc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, rgba(200,145,90,.05) 0%, rgba(14,19,26,.85) 100%);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .35s;
+  }
+  .svc-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,145,90,.5), transparent);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .svc-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,145,90,.35);
+    box-shadow: 0 20px 50px rgba(0,0,0,.45), 0 0 30px rgba(138,90,43,.12);
+  }
+  .svc-card:hover::before { opacity: 1; }
+
+  .svc-media {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #11161e 0%, #07090d 100%);
+    border-bottom: 1px solid rgba(200,145,90,.12);
+  }
+  .svc-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .svc-media img.contain {
+    object-fit: contain;
+    padding: 18px;
+    background:
+      radial-gradient(ellipse at center, rgba(200,145,90,.08) 0%, transparent 70%),
+      linear-gradient(135deg, #11161e 0%, #07090d 100%);
+  }
+  .svc-card:hover .svc-media img { transform: scale(1.04); }
+
+  .svc-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(7,9,13,.6) 100%);
+    pointer-events: none;
+  }
+
+  .svc-num {
+    position: absolute;
+    top: 14px; left: 14px;
+    z-index: 2;
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(26,32,41,.92) 0%, rgba(13,17,23,.92) 100%);
+    color: var(--bronze-glow);
+    font-size: .72rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(200,145,90,.3);
+    box-shadow: 0 4px 14px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
+    letter-spacing: .5px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .svc-body {
+    padding: 22px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .svc-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--bronze-glow);
+    letter-spacing: -.2px;
+    margin-bottom: 10px;
+  }
+  .svc-desc {
+    font-size: .86rem;
+    line-height: 1.6;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 14px;
+  }
+  .svc-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .svc-bullets li {
+    position: relative;
+    padding-left: 24px;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .svc-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--bronze) 0%, var(--bronze-deep) 100%);
+    box-shadow: 0 2px 6px rgba(138,90,43,.4), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .svc-bullets li::after {
+    content: '';
+    position: absolute;
+    left: 3px; top: 9px;
+    width: 8px; height: 4px;
+    border-left: 1.5px solid #0a0d12;
+    border-bottom: 1.5px solid #0a0d12;
+    transform: rotate(-45deg);
+  }
+
+  .svc-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bronze-glow);
+    text-decoration: none;
+    align-self: flex-start;
+    padding-top: 4px;
+    transition: gap .25s, color .25s;
+  }
+  .svc-link svg { width: 14px; height: 14px; }
+  .svc-link:hover { gap: 10px; color: var(--gold); }
+
+  /* Wide card lays media side-by-side on desktop */
+  .svc-card.svc-wide {
+    flex-direction: row;
+  }
+  .svc-card.svc-wide .svc-media {
+    width: 42%;
+    height: auto;
+    min-height: 240px;
+    border-bottom: none;
+    border-right: 1px solid rgba(200,145,90,.12);
+  }
+  .svc-card.svc-wide .svc-body {
+    flex: 1;
+    padding: 28px 28px 30px;
+  }
+
+  /* Closing CTA block */
+  .closing-cta {
+    margin-top: 36px;
+    text-align: center;
+    padding: 32px 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at top, rgba(200,145,90,.1) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(14,19,26,.6) 0%, rgba(7,9,13,.8) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .closing-cta-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, var(--bronze-glow) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: -.3px;
+  }
+  .closing-cta-sub {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: 22px;
+    line-height: 1.5;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 760px) {
+    .svc-grid { grid-template-columns: 1fr; }
+    .svc-card.svc-wide { flex-direction: column; }
+    .svc-card.svc-wide .svc-media {
+      width: 100%;
+      height: 200px;
+      min-height: 0;
+      border-right: none;
+      border-bottom: 1px solid rgba(200,145,90,.12);
+    }
+    .svc-card.svc-wide .svc-body { padding: 22px 22px 24px; }
+    .svc-media { height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="orb"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<nav class="nav reveal d1">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-dot"></span>
+    Medenezer
+  </a>
+  <ul class="nav-links">
+    <li><a class="nav-link" href="index.html">Inicio</a></li>
+    <li><a class="nav-link active" href="servicios.html">Servicios</a></li>
+    <li><a class="nav-link" href="contacto.html">Contacto</a></li>
+  </ul>
+</nav>
+
+<div class="page page--wide">
+
+  <!-- ── SERVICES ── -->
+  <div class="section reveal d2">
+    <div class="section-header">
+      <div class="section-eyebrow">Lo que ofrecemos</div>
+      <h2 class="section-title">Soluciones de pago, de punta a punta</h2>
+      <div class="section-sub">Hechas para comerciantes que buscan más que solo procesamiento</div>
+    </div>
+
+    <div class="svc-grid">
+
+      <!-- 01 — Procesamiento a bajo costo -->
+      <article class="svc-card">
+        <div class="svc-media">
+          <span class="svc-num">01</span>
+          <img src="images/payment-gateway.png" alt="Procesamiento de pagos seguro y a bajo costo" loading="lazy" class="contain">
+        </div>
+        <div class="svc-body">
+          <h3 class="svc-title">Procesamiento de pagos a bajo costo</h3>
+          <p class="svc-desc">Tarifas competitivas con la red propia Cygma de Electronic Payments. Aceptamos crédito, débito y todas las marcas principales con autorización rápida y depósitos en hasta 5 horas tras el cierre de lote.</p>
+          <ul class="svc-bullets">
+            <li>Visa, Mastercard, Discover, Amex, EBT y más</li>
+            <li>Depósitos el mismo día o al día siguiente</li>
+            <li>Procesamiento Nivel II / III disponible</li>
+            <li>Cumplimiento PCI incluido</li>
+          </ul>
+          <a class="svc-link" href="contacto.html">
+            Más info
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 02 — Variedad de tecnologías de pago -->
+      <article class="svc-card">
+        <div class="svc-media">
+          <span class="svc-num">02</span>
+          <img src="images/smart-terminal.jpg" alt="Terminal PIN pad con soporte EMV, NFC y pagos contactless" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <h3 class="svc-title">Variedad de tecnologías de pago</h3>
+          <p class="svc-desc">Acepta cómo tu cliente quiera pagar: chip EMV, NFC, contactless y wallets digitales como Apple Pay, Google Pay y Samsung Pay. Equipos compatibles con tu giro y tu volumen.</p>
+          <ul class="svc-bullets">
+            <li>EMV chip y banda magnética</li>
+            <li>NFC y pagos contactless</li>
+            <li>Wallets móviles (Apple Pay, Google Pay)</li>
+            <li>Integración con plataformas e-commerce</li>
+          </ul>
+          <a class="svc-link" href="contacto.html">
+            Más info
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 03 — Soluciones POS de última generación (wide) -->
+      <article class="svc-card svc-wide">
+        <div class="svc-media">
+          <span class="svc-num">03</span>
+          <img src="images/pos-bundle.jpg" alt="Sistema POS Exatouch todo en uno con impresora, cajón y display" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <h3 class="svc-title">Soluciones POS de última generación</h3>
+          <p class="svc-desc">Sistemas Exatouch todo-en-uno para restaurantes, retail y negocios de servicios. El paquete incluye terminal, impresora de recibos, dispositivo de pago, cajón de dinero, display para cliente, escáner de código de barras y router — listo para operar.</p>
+          <ul class="svc-bullets">
+            <li>Restaurante: kitchen display, mesas, delivery</li>
+            <li>Retail: inventario, etiquetas, lealtad</li>
+            <li>Servicios: agendado y horarios de empleados</li>
+            <li>POS Cloud para reportes en tiempo real</li>
+          </ul>
+          <a class="svc-link" href="contacto.html">
+            Más info
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 04 — Programa completo de gift cards -->
+      <article class="svc-card">
+        <div class="svc-media">
+          <span class="svc-num">04</span>
+          <img src="images/gift-cards.png" alt="Programa de gift cards personalizadas para pequeños negocios" loading="lazy" class="contain">
+        </div>
+        <div class="svc-body">
+          <h3 class="svc-title">Programa completo de gift cards</h3>
+          <p class="svc-desc">Procesamiento de gift cards GRATIS, sin cuotas mensuales ni anuales. Diseño personalizado, kit de marketing de cortesía con tu primera orden y reporting en línea las 24 horas.</p>
+          <ul class="svc-bullets">
+            <li>Sin cuotas mensuales ni anuales</li>
+            <li>Diseño y kit de marketing incluidos</li>
+            <li>Reportes y saldos 24/7 en línea</li>
+            <li>Multi-sucursal sin costo adicional</li>
+          </ul>
+          <a class="svc-link" href="contacto.html">
+            Más info
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 05 — Financiamiento para comerciantes -->
+      <article class="svc-card">
+        <div class="svc-media">
+          <span class="svc-num">05</span>
+          <img src="images/merchant-funding.jpg" alt="Financiamiento y adelantos en efectivo para comerciantes" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <h3 class="svc-title">Financiamiento y adelantos en efectivo</h3>
+          <p class="svc-desc">Capital para tu negocio cuando lo necesitas. Adelantos basados en tus ventas con tarjeta, sin colaterales complicados. Ideal para comprar inventario, expandir o cubrir flujo de caja.</p>
+          <ul class="svc-bullets">
+            <li>Aprobación rápida basada en ventas</li>
+            <li>Pago automático con cada transacción</li>
+            <li>Sin colaterales tradicionales</li>
+            <li>Asesoría personalizada en español</li>
+          </ul>
+          <a class="svc-link" href="contacto.html">
+            Más info
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 06 — Servicio local · soporte 24/7 -->
+      <article class="svc-card">
+        <div class="svc-media">
+          <span class="svc-num">06</span>
+          <img src="images/support-247.png" alt="Soporte técnico in-house disponible 24/7 en Estados Unidos" loading="lazy" class="contain">
+        </div>
+        <div class="svc-body">
+          <h3 class="svc-title">Servicio local · soporte 24/7 in-house</h3>
+          <p class="svc-desc">Atención personal en Nueva York con respaldo del equipo técnico in-house de Electronic Payments, basado en EE. UU. y disponible las 24 horas, todos los días del año. Soporte bilingüe — español e inglés.</p>
+          <ul class="svc-bullets">
+            <li>Soporte técnico 24/7 basado en EE. UU.</li>
+            <li>Atención bilingüe en español e inglés</li>
+            <li>Visitas locales en el área de NY</li>
+            <li>Asistencia de instalación y post-venta</li>
+          </ul>
+          <a class="svc-link" href="contacto.html">
+            Más info
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 07 — Reportes y analítica (wide) -->
+      <article class="svc-card svc-wide">
+        <div class="svc-media">
+          <span class="svc-num">07</span>
+          <img src="images/merchant-dashboard.png" alt="Panel de control con reportes y analítica de ventas en tiempo real" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <h3 class="svc-title">Reportes, analítica de ventas y más</h3>
+          <p class="svc-desc">Toma decisiones con datos. POS Cloud y los paneles de Electronic Payments te dan visibilidad en tiempo real de transacciones, depósitos, productos más vendidos y comportamiento de clientes — desde tu computadora o teléfono.</p>
+          <ul class="svc-bullets">
+            <li>Dashboard POS Cloud en tiempo real</li>
+            <li>Reportes de ventas, productos y empleados</li>
+            <li>Monitoreo de transacciones y depósitos</li>
+            <li>Integración con QuickBooks (vía ProCharge)</li>
+          </ul>
+          <a class="svc-link" href="contacto.html">
+            Más info
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="closing-cta reveal d4">
+      <div class="closing-cta-title">¿Listo para reducir costos y modernizar tu negocio?</div>
+      <div class="closing-cta-sub">Conversemos sobre tu volumen y tu giro. Te armo una propuesta a medida — sin compromiso, en español o inglés.</div>
+      <a class="cta" href="contacto.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+        Solicita información
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer reveal d3">
+    <div><span class="pulse"></span>Nueva York, NY &nbsp;·&nbsp; Available for new partnerships</div>
+    <div class="footer-copy">© 2026 Electronic Payments. Todos los derechos reservados.</div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
